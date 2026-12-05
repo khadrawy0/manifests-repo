@@ -3,7 +3,7 @@ kind: Deployment
 metadata:
   name: site-a
 spec:
-  replicas: 1
+  replicas: 2
   selector:
     matchLabels:
       app: site-a
