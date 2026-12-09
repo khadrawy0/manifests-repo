@@ -15,7 +15,7 @@ spec:
       containers:
         - name: backend
           # CI updates this tag automatically on every push
-          image: YOUR_DOCKERHUB_USER/taskboard-backend:latest
+          image: khdrawy/taskboard-backend:776e4e7
           ports:
             - containerPort: 3000
           env:

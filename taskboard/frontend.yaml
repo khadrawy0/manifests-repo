@@ -15,7 +15,7 @@ spec:
       containers:
         - name: frontend
           # CI updates this tag automatically on every push
-          image: YOUR_DOCKERHUB_USER/taskboard-frontend:latest
+          image: khdrawy/taskboard-frontend:776e4e7
           ports:
             - containerPort: 80
           resources:
