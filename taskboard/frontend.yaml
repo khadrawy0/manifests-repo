@@ -15,7 +15,7 @@ spec:
       containers:
         - name: frontend
           # CI updates this tag automatically on every push
-          image: khdrawy/taskboard-frontend:17edb1a
+          image: khdrawy/taskboard-frontend:df1ca8e
           ports:
             - containerPort: 80
           resources:

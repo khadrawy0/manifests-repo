@@ -15,7 +15,7 @@ spec:
       containers:
         - name: backend
           # CI updates this tag automatically on every push
-          image: khdrawy/taskboard-backend:17edb1a
+          image: khdrawy/taskboard-backend:df1ca8e
           ports:
             - containerPort: 3000
           env:
