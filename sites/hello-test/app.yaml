@@ -1,0 +1,53 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hello-test
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: hello-test
+  template:
+    metadata:
+      labels:
+        app: hello-test
+    spec:
+      containers:
+        - name: web
+          # CI replaces this line with the new tag on every push
+          image: khdrawy/hello-test:latest
+          ports:
+            - containerPort: 80
+          resources:
+            requests:
+              memory: "64Mi"
+            limits:
+              memory: "128Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: hello-test
+spec:
+  selector:
+    app: hello-test
+  ports:
+    - port: 80
+      targetPort: 80
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: hello-test
+spec:
+  rules:
+    - host: hello-test.54.194.110.48.nip.io
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: hello-test
+                port:
+                  number: 80
