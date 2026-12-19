@@ -15,7 +15,7 @@ spec:
       containers:
         - name: web
           # CI replaces this line with the new tag on every push
-          image: khdrawy/reactwebsite:latest
+          image: khdrawy/reactwebsite:95a9296
           ports:
             - containerPort: 80
           resources:
