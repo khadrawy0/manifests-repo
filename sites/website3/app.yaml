@@ -1,0 +1,53 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: website3
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: website3
+  template:
+    metadata:
+      labels:
+        app: website3
+    spec:
+      containers:
+        - name: web
+          # CI replaces this line with the new tag on every push
+          image: khdrawy/website3:latest
+          ports:
+            - containerPort: 80
+          resources:
+            requests:
+              memory: "64Mi"
+            limits:
+              memory: "384Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: website3
+spec:
+  selector:
+    app: website3
+  ports:
+    - port: 80
+      targetPort: 80
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: website3
+spec:
+  rules:
+    - host: website3.54.194.110.48.nip.io
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: website3
+                port:
+                  number: 80
