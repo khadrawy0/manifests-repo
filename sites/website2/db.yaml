@@ -1,0 +1,55 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: db
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: db
+  template:
+    metadata:
+      labels:
+        app: db
+    spec:
+      enableServiceLinks: false
+      containers:
+        - name: main
+          image: postgres:16-alpine
+          ports:
+            - containerPort: 5432
+          env:
+            - name: POSTGRES_USER
+              value: taskboard
+            - name: POSTGRES_PASSWORD
+              value: taskboard
+            - name: POSTGRES_DB
+              value: taskboard
+            - name: PGDATA
+              value: /var/lib/postgresql/data/pgdata
+          volumeMounts:
+            - name: dbdata
+              mountPath: /var/lib/postgresql/data
+          resources:
+            requests:
+              memory: 64Mi
+            limits:
+              memory: 512Mi
+      volumes:
+        - name: dbdata
+          persistentVolumeClaim:
+            claimName: dbdata
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: db
+spec:
+  selector:
+    app: db
+  ports:
+    - name: p5432
+      port: 5432
+      targetPort: 5432
