@@ -1,0 +1,53 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: reactwebsite
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: reactwebsite
+  template:
+    metadata:
+      labels:
+        app: reactwebsite
+    spec:
+      containers:
+        - name: web
+          # CI replaces this line with the new tag on every push
+          image: khdrawy/reactwebsite:latest
+          ports:
+            - containerPort: 80
+          resources:
+            requests:
+              memory: "64Mi"
+            limits:
+              memory: "128Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: reactwebsite
+spec:
+  selector:
+    app: reactwebsite
+  ports:
+    - port: 80
+      targetPort: 80
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: reactwebsite
+spec:
+  rules:
+    - host: reactwebsite.54.194.110.48.nip.io
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: reactwebsite
+                port:
+                  number: 80
